@@ -1,0 +1,70 @@
+.masthead {
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+              url("../img/bg-libreria.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.masthead h1 {
+  color: #f3e9dc;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.masthead h3 {
+  color: #d9c7a8;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+
+/* --- Botones de la portada --- */
+.masthead .btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.masthead .btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+.masthead .btn:active {
+  transform: translateY(-1px) scale(0.97);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Entrada suave de la portada al cargar --- */
+@keyframes subirSuave {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.masthead h1            { animation: subirSuave 0.8s ease both; }
+.masthead h3            { animation: subirSuave 0.8s ease 0.2s both; }
+.masthead .home-actions { animation: subirSuave 0.8s ease 0.4s both; }
+
+/* Respeta a quien desactiva las animaciones en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  .masthead h1, .masthead h3, .masthead .home-actions { animation: none; }
+  .masthead .btn { transition: none; }
+  .masthead .btn:hover, .masthead .btn:active { transform: none; }
+}
+/* --- Fondos de Tiendas y Títulos --- */
+body.fondo-tiendas {
+  background: linear-gradient(rgba(255,255,255,0.144), rgba(255,255,255,0.096)),
+              url("../img/bg-tiendas.jpg") center / cover no-repeat fixed;
+}
+body.fondo-titulos {
+  background: linear-gradient(rgba(255, 255, 255, 0.144), rgba(255, 255, 255, 0.096)),
+              url("../img/bg-titulos.jpg") center / cover no-repeat fixed;
+}
+
+/* Tablas y formularios sobre fondo blanco para que se lean bien */
+.fondo-tiendas .table-responsive, .fondo-titulos .table-responsive,
+.fondo-tiendas form, .fondo-titulos form {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
